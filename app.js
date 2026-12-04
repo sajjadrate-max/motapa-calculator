@@ -1683,11 +1683,6 @@ function resetAllUserData() {
   window.location.reload();
 }
 
-function closeWelcomePopup() {
-  document.getElementById('welcomePopupOverlay').style.display = 'none';
-  try { localStorage.setItem('motapaWelcomeShown', '1'); } catch (e) {}
-}
-
 function acceptCookies() {
   document.getElementById('cookieBanner').style.display = 'none';
   try { localStorage.setItem('cookieConsent', 'accepted'); } catch(e) {}
@@ -1876,13 +1871,6 @@ function renderStreakBanner() {
   let savedScale = 1;
   try { savedScale = parseFloat(localStorage.getItem(FONT_SCALE_KEY)) || 1; } catch (e) {}
   applyFontScale(savedScale);
-
-  let welcomeShown = null;
-  try { welcomeShown = localStorage.getItem('motapaWelcomeShown'); } catch (e) {}
-  if (!welcomeShown) {
-    const wp = document.getElementById('welcomePopupOverlay');
-    if (wp) wp.style.display = 'flex';
-  }
 
   let consent = null;
   try { consent = localStorage.getItem('cookieConsent'); } catch(e) {}
