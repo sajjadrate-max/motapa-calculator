@@ -2594,7 +2594,10 @@ function toggleHeightUnit() {
 }
 
 function calculate(silent) {
-  if (!silent && typeof gtag === 'function') { try { gtag('event', 'calculate_bmi'); } catch (e) {} }
+  if (!silent && typeof gtag === 'function') {
+    try { gtag('event', 'calculate_bmi'); } catch (e) {}
+    try { gtag('event', 'conversion', {'send_to': 'AW-18537258396/KychCKaO8sMdEJy7oIdF'}); } catch (e) {}
+  }
   const weightUnitVal = document.getElementById('weightUnit').value;
   let weight = parseFloat(document.getElementById('weight').value);
   if (weightUnitVal === 'lb' && !isNaN(weight)) weight = weight / 2.20462;
